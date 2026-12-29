@@ -6,10 +6,10 @@ import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 import {CmsProvider} from "./lib/CmsContext";
 import {AdmissionForm,Collection,DepartmentDirectory,Search} from "./pages/CmsPages";
-import {supabase} from "./lib/cms";
+import {Seo} from "./seo";
 import {
-  About, Teachers, Notice, Gallery, Contact,
-  Scholars, Guardians, Hafeez, Student,
+  About, Gallery, Contact,
+  Scholars, Guardians, Student,
 } from "./pages/Pages";
 
 function Router() {
@@ -27,12 +27,12 @@ function Router() {
     case "syllabus": return <Collection kind="syllabus"/>;
     case "videos": return <Collection kind="video"/>;
     case "information": return <Collection kind="information"/>;
-    case "teachers": return supabase?<Collection kind="teacher"/>:<Teachers/>;
+    case "teachers": return <Collection kind="teacher"/>;
     case "scholars": return <Scholars />;
     case "guardians": return <Guardians />;
-    case "hafeez": return supabase?<Collection kind="hafiz"/>:<Hafeez/>;
+    case "hafeez": return <Collection kind="hafiz"/>;
     case "student": return <Student />;
-    case "notice": return supabase?<Collection kind="notice"/>:<Notice/>;
+    case "notice": return <Collection kind="notice"/>;
     case "gallery": return <Gallery />;
     case "contact": return <Contact />;
     case "admission": return <AdmissionForm/>;
@@ -43,7 +43,7 @@ function Router() {
 
 export default function App() {
   return (
-    <AppProvider><CmsProvider>
+    <AppProvider><CmsProvider><Seo/>
       <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <Navbar />
         <main><Router /></main>

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://darulhuda-lalmonirhat.edu.bd/sitemap.xml
+Sitemap: https://madrasahdarulhuda.com/sitemap.xml

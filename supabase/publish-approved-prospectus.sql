@@ -1,0 +1,30 @@
+-- One-time content publication for this existing Darul Huda project; does not modify staff/Hafiz drafts.
+begin;
+update public.dh_content set published=true,body_bn='',body_en='' where kind='fee' and department_id in ('academy','boys','girls','after-school') and amount is not null and not published and body_en='Printed prospectus amount; verify before publication.';
+update public.dh_content set title_bn='ফি ও নির্দেশনা',title_en='Fee schedule and instructions',body_bn=case department_id
+when 'academy' then 'বার্ষিক বেতন একসঙ্গে পরিশোধ করলে ৫% ছাড়। নতুন শিক্ষার্থীদের জন্য সেশন ফি এবং পুরাতন শিক্ষার্থীদের জন্য ভর্তি ফি প্রযোজ্য নয়। প্রতি মাসের ৭ তারিখের মধ্যে বেতন পরিশোধ করতে হবে এবং নির্ধারিত রসিদ সংগ্রহ ও সংরক্ষণ করতে হবে। প্রতিষ্ঠান থেকে দুই সেট নির্ধারিত পোশাক সরবরাহ করা হবে।'
+when 'after-school' then 'মক্তব, নাজেরা ও হিফজুল কুরআনের ভর্তি ফরম, ভর্তি ফি ও টিউশন ফি নিচে দেওয়া আছে।'
+else 'আবাসিক, অনাবাসিক ও ডে-কেয়ারের মূল ফি একই। খাবার ও এককালীন লকার ফি কেবল আবাসিক ও অনাবাসিক শিক্ষার্থীদের জন্য। প্রতি মাসের ৭ তারিখের মধ্যে বেতন পরিশোধ এবং রসিদ সংগ্রহ ও সংরক্ষণ করতে হবে।' end,
+body_en=case department_id
+when 'academy' then '5% discount for paying the annual tuition at once. Session fees do not apply to new students, and admission fees do not apply to returning students. Pay monthly tuition by the 7th and keep the receipt. The institution supplies two sets of designated uniforms.'
+when 'after-school' then 'Application, admission and tuition fees for Maktab, Nazera and Hifzul Quran are listed below.'
+else 'Base fees are the same for boarding, non-boarding and daycare. Meal fees and one-time locker fees apply only to boarding and non-boarding students. Pay monthly fees by the 7th and retain receipts.' end
+where kind='fee' and amount is null and title_en='Printed fee schedule' and department_id in ('academy','boys','girls','after-school');
+update public.dh_content set title_bn='একাডেমির বার্ষিক পাঠ্যসূচি',title_en='Academy annual syllabus',body_bn=$bn$প্লে: আরবি লেখা, কালিমা মাসাইল, ৭টি হাদিস; বাংলা, ইংরেজি, গণিত, আর্ট।
+নার্সারি: আরবি লেখা, কালিমা মাসাইল, ১৫টি হাদিস; বাংলা, ইংরেজি, গণিত, আর্ট।
+প্রথম: আরবি লেখা, ১১টি সূরা, কালিমা মাসাইল, তাজবিদ মাখরাজ, আদব সালাহ ও আদব মাসনুনাহ, ৩০টি হাদিস, নাজেরা; বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, আর্ট।
+দ্বিতীয়: আরবি লেখা, সূরা ওয়াকিয়া ৩০ আয়াত, সূরা ইয়াসিন ৩ মুবিন ও ১১ সূরা, হিফজুল কুরআন, কালিমা মাসাইল, তাজবিদ মাখরাজ, আদব সালাহ ও আদব মাসনুনাহ, ৫০টি হাদিস, আসমাউল হুসনা; বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, পরিবেশ পরিচিতি, আর্ট, স্পোকেন আরবি ও ইংলিশ।
+তৃতীয়: আরবি লেখা, সূরা ওয়াকিয়া ৫০ আয়াত, সূরা ইয়াসিন ৪ মুবিন ও ১১ সূরা, হিফজুল কুরআন ৫ পারা, কালিমা মাসাইল, তাজবিদ মাখরাজ, নামাজ ও মাসনুন দোয়া, ৬৫টি হাদিস, আসমাউল হুসনা; বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, সমাজবিজ্ঞান, আর্ট, স্পোকেন আরবি ও ইংলিশ।
+চতুর্থ–পঞ্চম: হিফজুল কুরআন, বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, সমাজবিজ্ঞান, স্পোকেন আরবি, স্পোকেন ইংলিশ, উর্দু, আকাইদ ও আরবি শিক্ষা।$bn$,body_en=$en$Play: Arabic handwriting, Kalima and Masail, 7 hadith; Bangla, English, mathematics, art.
+Nursery: Arabic handwriting, Kalima and Masail, 15 hadith; Bangla, English, mathematics, art.
+Grade 1: Arabic handwriting, 11 surahs, Kalima and Masail, Tajwid and Makhraj, etiquette of salah and Sunnah, 30 hadith, Nazera; Bangla, English, mathematics, general knowledge, art.
+Grade 2: Arabic handwriting, 30 verses of Surah Al-Waqiah, 3 Mubin of Surah Yasin and 11 surahs, Hifz, Kalima and Masail, Tajwid and Makhraj, etiquette of salah and Sunnah, 50 hadith, Asmaul Husna; Bangla, English, mathematics, general knowledge, environmental studies, art, spoken Arabic and English.
+Grade 3: Arabic handwriting, 50 verses of Surah Al-Waqiah, 4 Mubin of Surah Yasin and 11 surahs, Hifz of 5 juz, Kalima and Masail, Tajwid and Makhraj, salah and Masnun duas, 65 hadith, Asmaul Husna; Bangla, English, mathematics, general knowledge, social science, art, spoken Arabic and English.
+Grades 4–5: Hifz, Bangla, English, mathematics, general knowledge, social science, spoken Arabic and English, Urdu, Aqidah and Arabic education.$en$ where kind='syllabus' and department_id='academy' and title_en='Annual syllabus';
+update public.dh_content set title_bn='পাঠ্যসূচির সংক্ষিপ্ত বিবরণ',title_en='Curriculum outline',body_bn='তৃতীয় থেকে পঞ্চম শ্রেণি: মক্তব, নাজেরা ও হিফজুল কুরআন। প্রতিদিন বিশেষ মাশকুল কুরআন, মানসম্মত সাধারণ শিক্ষা, স্পোকেন আরবি ও ইংলিশ এবং উত্তম চরিত্র ও শৃঙ্খলার শিক্ষা। বিস্তারিত শ্রেণিভিত্তিক পাঠ্যসূচি প্রতিষ্ঠান থেকে প্রকাশ করা হবে।',body_en='Grades 3–5: Maktab, Nazera and Hifzul Quran, daily supervised Quran practice, general education, spoken Arabic and English, good character and discipline. The institution will publish a detailed grade-level syllabus.' where kind='syllabus' and department_id in ('boys','girls') and title_en='Annual syllabus';
+update public.dh_content set title_bn='আফটার স্কুল মাকতাবের বার্ষিক পাঠ্যসূচি',title_en='After School Maktab annual syllabus',body_bn='কুরআন, হিফযে সূরা, মাসনুন দোয়া, হাদিস, আসমাউল হুসনা, আকাইদ, সালাত, ফিকহ, আদব ও আখলাক।',body_en='Quran, memorisation of surahs, Masnun duas, hadith, Asmaul Husna, Aqidah, salah, fiqh, etiquette and moral character.' where kind='syllabus' and department_id='after-school' and title_en='Annual syllabus';
+insert into public.dh_content(kind,title_bn,title_en,body_bn,body_en,url,sort_order,published)
+select 'notice','অনলাইন ভর্তি আবেদন','Online admission applications','দারুল হুদা শিক্ষা পরিবারের অনলাইন ভর্তি আবেদন চালু করা হয়েছে। বিভাগ, শ্রেণি ও ফি দেখে আবেদন করুন। আবেদনের বর্তমান অবস্থা ভর্তি পেজে দেখুন।','Darul Huda has launched online admission applications. Review departments, classes and fees, and check the admission page for the current application status.','https://madrasahdarulhuda.com/#/admission',1,true
+where not exists(select 1 from public.dh_content where kind='notice' and title_en='Online admission applications') and exists(select 1 from public.dh_settings where id=1 and admissions_open);
+commit;
+select kind,department_id,published,count(*) from public.dh_content group by 1,2,3 order by 1,2,3;

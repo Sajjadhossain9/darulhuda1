@@ -31,3 +31,9 @@ The existing React/Vite site stays on GitHub Pages, including the existing hash 
 `npm ci`, `npm run build -- --base=./`, `npx tsc --noEmit`.
 
 Until the backend is configured, prospectus, four-department directory and search are available; online admission is explicitly closed and admin login disabled. No false success is displayed. Uploaded images are served from the repository.
+
+## Client content updates
+
+Open https://madrasahdarulhuda.com/admin and sign in using the approved school administrator email. In the relevant content tab, search or filter by department and status; use Add or Edit, select the department, enter the amount/details/link, choose Published, and Save. A draft is not visible to visitors. Use an approved shared individual photo link for teacher/Hafiz profiles, and a specific YouTube watch/shorts link for videos. Never share private student records. Entries update the public website through Supabase without a new deployment. Leave roster entries in draft until their information and image consent are verified.
+
+The approved prospectus seed publication is in `supabase/publish-approved-prospectus.sql`. It updates only matching initial entries; do not rerun the setup SQL against a live project. The original prospectus image is a printed reference; the editable fee and syllabus sections are the current website content.

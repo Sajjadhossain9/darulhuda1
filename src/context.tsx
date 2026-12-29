@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { pageHref, readPage } from "./routes";
 import { dict, type Lang, type Dict } from "./i18n";
 
 type AppCtx = {
@@ -19,7 +20,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return saved && ["bn", "en", "ar"].includes(saved) ? saved : "bn";
   });
   const [dark, setDarkState] = useState<boolean>(() => localStorage.getItem("dh-dark") === "1");
-  const [page, setPageState] = useState<string>(() => window.location.hash.replace("#/", "") || "home");
+  const [page, setPageState] = useState<string>(() => readPage());
 
   const setLang = (l: Lang) => {
     setLangState(l);
@@ -31,7 +32,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const setPage = (p: string) => {
     setPageState(p);
-    window.location.hash = `/${p}`;
+    const next=pageHref(p);
+    if(import.meta.env.BASE_URL==="/"){if(window.location.pathname!==next||window.location.hash)window.history.pushState(null,"",next)}else if(window.location.hash!==next)window.location.hash=next;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -48,9 +50,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [dark]);
 
   useEffect(() => {
-    const onHash = () => setPageState(window.location.hash.replace("#/", "") || "home");
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const sync=()=>{
+      const route=readPage();
+      if(import.meta.env.BASE_URL==="/"&&window.location.hash.startsWith("#/"))window.history.replaceState(null,"",pageHref(route));
+      setPageState(route);
+    };
+    sync();
+    window.addEventListener("hashchange",sync);
+    window.addEventListener("popstate",sync);
+    return ()=>{window.removeEventListener("hashchange",sync);window.removeEventListener("popstate",sync)};
   }, []);
 
   return (

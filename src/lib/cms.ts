@@ -27,7 +27,7 @@ export const KINDS:Record<Kind,[string,string]>={teacher:["শিক্ষক","
 export const PAGE_FOR:Record<Kind,string>={teacher:"teachers",hafiz:"hafeez",notice:"notice",video:"videos",syllabus:"syllabus",fee:"fees",prospectus:"prospectus",information:"information"};
 export function safeUrl(value:string, image=false):string {
   const s=value.trim();
-  if (/^(prospectus|image)\/[\w.-]+$/.test(s)) return new URL(s,window.location.href.split("#")[0]).href;
+  if (/^(prospectus|image)\/[\w.-]+$/.test(s)) return new URL(s,new URL(import.meta.env.BASE_URL,window.location.href.split("#")[0])).href;
   try {
     const u=new URL(s);
     if(u.protocol!=="https:" || u.username || u.password) return "";

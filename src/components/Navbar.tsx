@@ -1,3 +1,4 @@
+import PageLink from "./PageLink";
 import { useState } from "react";
 import logoImg from "../assets/logo.png";
 import { useApp } from "../context";
@@ -18,7 +19,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-emerald-100/50 bg-white/85 backdrop-blur-xl dark:border-emerald-900/30 dark:bg-slate-950/85">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 lg:px-8">
         {/* Logo */}
-        <button onClick={() => setPage("home")} className="flex items-center gap-2 group">
+        <PageLink page="home" className="flex items-center gap-2 group">
           <img
             src={logoImg}
             alt="Madrasah Darul Huda Logo"
@@ -29,20 +30,20 @@ export default function Navbar() {
             <div className="text-sm sm:text-base font-extrabold leading-tight text-emerald-800 dark:text-emerald-300">{t.siteName}</div>
             <div className="hidden text-[10px] text-amber-600 dark:text-amber-400 sm:block">{t.tagline}</div>
           </div>
-        </button>
+        </PageLink>
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-1 xl:flex">
           {PAGES.slice(0, 6).map((p) => (
             <li key={p}>
-              <button
-                onClick={() => setPage(p)}
+              <PageLink
+                page={p}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition-all hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-900/30 dark:hover:text-emerald-300 ${
                   page === p ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200" : "text-slate-600 dark:text-slate-300"
                 }`}
               >
                 {pageLabel(p)}
-              </button>
+              </PageLink>
             </li>
           ))}
         </ul>
@@ -50,12 +51,12 @@ export default function Navbar() {
         {/* Right controls */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button onClick={()=>{setOpen(false);setPage("search")}} className="rounded-lg border border-emerald-200 px-2 py-2 text-sm" aria-label={lang==="bn"?"খুঁজুন":"Search"}>🔍</button>
-          <button
-            onClick={() => setPage("admission")}
+          <PageLink
+            page="admission"
             className="hidden rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg sm:block"
           >
             {t.cta.admit}
-          </button>
+          </PageLink>
 
           {/* Language switcher */}
           <div className="relative">
@@ -112,14 +113,14 @@ export default function Navbar() {
           <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-1 p-3 sm:grid-cols-3">
             {PAGES.map((p) => (
               <li key={p}>
-                <button
-                  onClick={() => { setPage(p); setOpen(false); }}
-                  className={`w-full rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${
+                <PageLink
+                  page={p} onClick={()=>setOpen(false)}
+                  className={`block w-full rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${
                     page === p ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-slate-800"
                   }`}
                 >
                   {pageLabel(p)}
-                </button>
+                </PageLink>
               </li>
             ))}
           </ul>

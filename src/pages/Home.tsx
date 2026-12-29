@@ -6,7 +6,7 @@ import Qibla from "../components/Qibla";
 import PrayerTimes from "../components/PrayerTimes";
 import DailyAyah from "../components/DailyAyah";
 import {ContentGrid, DepartmentDirectory} from "./CmsPages";
-import {supabase} from "../lib/cms";
+
 import {useCms} from "../lib/CmsContext";
 
 export default function Home() {
@@ -37,20 +37,6 @@ export default function Home() {
     window.open(whatsappUrl, "_blank");
     setContactSent(true);
   };
-
-  const teacherNames =
-    lang === "bn"
-      ? ["আব্দুর রাজ্জাক","মো: ইয়াসীন আলি","হাফেজ মাওলানা শাহজাহান","ক্বারী ইবরাহিম খলিল","মাসুদ রানা ","হাফেজ মাসুদুর রহমান","মোঃরেজাউল করিম ","হাফেজ ইব্রাহিম","শরিফুল ইসলাম ","আল মামুন","তৌফিকুর রহমান আরেফিন","হাফেজ মাওলানা ওয়ালিউল্লাহ"]
-      : lang === "ar"
-      ? ["مولانا عبدالله","مولانا إبراهيم","الحافظ يوسف","المفتي جمال","مولانا كمال","الحافظ لقمان","مولانا موسى","مولانا ناصر","الحافظ عمر","مولانا فاروق","المفتي قاسم","مولانا رفيق"]
-      : ["Abdur Razzaque","Md Eyacin ali","Md Abu Said","Kari Ebrahim Khalil","Masud rana ","Jobayear ahmad","Hm. Rezaul Karim","Md. Sah alom Islam","Shariful islam","MD AL MAMUN","Towfiqur Rahman Arefin","Jobaer Ahmed"];
-
-  const notices = [
-    { d: "2026-01-15", title: lang==="bn"?"নতুন শিক্ষাবর্ষের ভর্তি শুরু":lang==="ar"?"بدء التسجيل للعام الدراسي الجديد":"New Academic Year Admission Open" },
-    { d: "2025-12-20", title: lang==="bn"?"শীতকালীন ছুটির বিজ্ঞপ্তি":lang==="ar"?"إشعار العطلة الشتوية":"Winter Vacation Notice" },
-    { d: "2025-11-10", title: lang==="bn"?"হিফজ পরীক্ষার সময়সূচি":lang==="ar"?"جدول امتحان الحفظ":"Hifz Examination Schedule" },
-    { d: "2025-10-05", title: lang==="bn"?"অভিভাবক সভা":lang==="ar"?"اجتماع أولياء الأمور":"Parent Meeting" },
-  ];
 
   const scholars =
     lang==="bn"?[
@@ -88,50 +74,6 @@ export default function Home() {
       { name:"Salma Khatun", text:"Beautiful blend of Islamic and modern education." },
     ];
 
-  const hafeezList =
-    lang==="bn"?[
-       { name: "হাফেজ জুলফিকার নাঈম", text: "২০২৬ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ আশিকুর রহমান", text: "২০২৬ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ মুজাহিদ হাসান", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ আব্দুল্লাহ আল মুন্তাসির", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ ইয়ানাত চৌধুরী শামীম", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ খালেদ বিন রাশেদ", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ আবু উবাইদ শেখ আবিদ", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ ওমর ফারুক", text: "২০২৫ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ মুহিবুল্লাহ", text: "২০২৪ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ ইয়াসিন আরাফাত", text: "২০২৪ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ রোকন মিয়া", text: "২০২৪ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ সায়্যিদুল মুরছালিন সাঈদ", text: "২০২৪ সালে হিফজ সম্পন্ন।" },
-    { name: "হাফেজ রাকিব হাসান", text: "২০২৩ সালে হিফজ সম্পন্ন।" },
-    ]:lang==="ar"?[
-       { name: "الحافظ ذو الفقار نعيم", text: "أكمل الحفظ في 2026." },
-    { name: "الحافظ عاشق الرحمن", text: "أكمل الحفظ في 2026." },
-    { name: "الحافظ مجاهد حسن", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ عبد الله المنتصر", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ يانات تشودري شميم", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ خالد بن راشد", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ أبو عبيد شيخ عابد", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ عمر فاروق", text: "أكمل الحفظ في 2025." },
-    { name: "الحافظ محب الله", text: "أكمل الحفظ في 2024." },
-    { name: "الحافظ ياسين عرفات", text: "أكمل الحفظ في 2024." },
-    { name: "الحافظ ركن ميا", text: "أكمل الحفظ في 2024." },
-    { name: "الحافظ سيد المرسلين سعيد", text: "أكمل الحفظ في 2024." },
-    { name: "الحافظ رقيب حسن", text: "أكمل الحفظ في 2023." },
-    ]:[
-     { name: "Hafiz Zulfiqar Naim", text: "Completed Hifz in 2026." },
-    { name: "Hafiz Ashiqur Rahman", text: "Completed Hifz in 2026." },
-    { name: "Hafiz Mujahid Hasan", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Abdullah Al Muntasir", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Yanat Chowdhury Shamim", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Khaled Bin Rashed", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Abu Ubaid Sheikh Abid", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Omar Farooq", text: "Completed Hifz in 2025." },
-    { name: "Hafiz Muhibbullah", text: "Completed Hifz in 2024." },
-    { name: "Hafiz Yasin Arafat", text: "Completed Hifz in 2024." },
-    { name: "Hafiz Rokon Miah", text: "Completed Hifz in 2024." },
-    { name: "Hafiz Sayyidul Mursalin Saeed", text: "Completed Hifz in 2024." },
-    { name: "Hafiz Rakib Hasan", text: "Completed Hifz in 2023." },
-    ];
 
   return (
     <div className="islamic-pattern">
@@ -275,45 +217,10 @@ export default function Home() {
       </section>
 
       {/* TEACHERS */}
-      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.teachers}</h2><ContentGrid items={content.filter(x=>x.kind==="teacher").slice(0,6)}/></section> : (
-      <section className="bg-gradient-to-b from-white to-emerald-50/30 py-16 dark:from-slate-950 dark:to-slate-900">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">👨‍🏫 {t.nav.teachers}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {teacherNames.map((n, i) => (
-              <div key={i} className="group rounded-2xl border border-emerald-200 bg-white p-5 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:border-emerald-800 dark:bg-slate-900">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-emerald-800 text-3xl text-white shadow-md">👤</div>
-                <h3 className="mt-3 font-bold">{n}</h3>
-                <p className="text-xs text-slate-500">{lang==="bn"?"শিক্ষক":lang==="ar"?"مدرس":"Teacher"}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <button onClick={() => setPage("teachers")} className="rounded-xl border-2 border-emerald-700 px-6 py-2 font-semibold text-emerald-800 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-slate-800">
-              {t.cta.learnMore} →
-            </button>
-          </div>
-        </div>
-      </section>
-      )}
+      <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.teachers}</h2><ContentGrid items={content.filter(x=>x.kind==="teacher").slice(0,6)}/></section>
 
       {/* NOTICE BOARD */}
-      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.notice}</h2><ContentGrid items={content.filter(x=>x.kind==="notice").slice(0,6)}/></section> : (
-      <section className="mx-auto max-w-4xl px-4 py-16 lg:px-8">
-        <h2 className="mb-8 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">📢 {t.nav.notice}</h2>
-        <div className="space-y-3">
-          {notices.map((n, i) => (
-            <div key={i} className="flex items-start gap-4 rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm hover:shadow-md dark:border-emerald-800 dark:bg-slate-900">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-2xl dark:bg-emerald-900/30">📌</div>
-              <div className="flex-1">
-                <h3 className="font-bold">{n.title}</h3>
-                <p className="text-xs text-slate-500">{n.d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      )}
+      <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.notice}</h2><ContentGrid items={content.filter(x=>x.kind==="notice").slice(0,6)}/></section>
 
       {/* ISLAMIC WIDGETS */}
       <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
@@ -360,22 +267,7 @@ export default function Home() {
       </section>
 
       {/* HAFEEZ GRADUATES */}
-      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.hafeez}</h2><ContentGrid items={content.filter(x=>x.kind==="hafiz").slice(0,6)}/></section> : (
-      <section className="bg-gradient-to-b from-white to-emerald-50/30 py-16 dark:from-slate-950 dark:to-slate-900">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">📖 {t.nav.hafeez}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {hafeezList.map((h, i) => (
-              <div key={i} className="rounded-2xl border border-emerald-200 bg-white p-5 text-center shadow-sm dark:border-emerald-800 dark:bg-slate-900">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-600 text-2xl text-white shadow-md">📖</div>
-                <h3 className="mt-3 font-bold">{h.name}</h3>
-                <p className="mt-1 text-xs text-slate-500">{h.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
+      <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.hafeez}</h2><ContentGrid items={content.filter(x=>x.kind==="hafiz").slice(0,6)}/></section>
 
       <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.student}</h2><div className="flex flex-wrap gap-3">{[["syllabus",lang==="bn"?"পাঠ্যসূচি":"Syllabus"],["fees",lang==="bn"?"ফি তালিকা":"Fees"],["prospectus",lang==="bn"?"প্রসপেক্টাস":"Prospectus"]].map(([p,v])=><button key={p} onClick={()=>setPage(p)} className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">{v}</button>)}</div></section>
 

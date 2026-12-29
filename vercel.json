@@ -1,0 +1,50 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/department/academy",
+      "destination": "/department-academy"
+    },
+    {
+      "source": "/department/boys",
+      "destination": "/department-boys"
+    },
+    {
+      "source": "/department/girls",
+      "destination": "/department-girls"
+    },
+    {
+      "source": "/department/after-school",
+      "destination": "/department-after-school"
+    },
+    {
+      "source": "/department/:id",
+      "destination": "/academic"
+    },
+    {
+      "source": "/admission/:id",
+      "destination": "/admission"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/search",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
+}
