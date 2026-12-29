@@ -1,0 +1,3 @@
+project_id = "darul-huda"
+[functions.admission]
+verify_jwt = false

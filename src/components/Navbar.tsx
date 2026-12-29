@@ -4,34 +4,36 @@ import { useApp } from "../context";
 import { LANG_LABELS, type Lang } from "../i18n";
 
 const PAGES = [
-  "home","about","academic","teachers","scholars","guardians","hafeez","student","notice","gallery","contact","admission","girls",
+  "home","about","academic","teachers","hafeez","notice","admission","prospectus","fees","syllabus","videos","information","gallery","contact","scholars","guardians","student","girls",
 ] as const;
 
 export default function Navbar() {
   const { t, lang, setLang, dark, setDark, page, setPage } = useApp();
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const extra:Record<string,[string,string]>={prospectus:["প্রসপেক্টাস","Prospectus"],fees:["ফি","Fees"],syllabus:["পাঠ্যসূচি","Syllabus"],videos:["ভিডিও","Videos"],information:["তথ্য","Information"]};
+  const pageLabel=(p:string)=>extra[p]?.[lang==="bn"?0:1]||(t.nav as any)[p];
 
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-100/50 bg-white/85 backdrop-blur-xl dark:border-emerald-900/30 dark:bg-slate-950/85">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 lg:px-8">
         {/* Logo */}
         <button onClick={() => setPage("home")} className="flex items-center gap-2 group">
           <img
             src={logoImg}
             alt="Madrasah Darul Huda Logo"
-            className="h-11 w-11 rounded-full object-cover shadow-md transition-transform group-hover:scale-110"
+            className="h-9 w-9 shrink-0 sm:h-11 sm:w-11 rounded-full object-cover shadow-md transition-transform group-hover:scale-110"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
           />
           <div className="text-start">
-            <div className="text-base font-extrabold leading-tight text-emerald-800 dark:text-emerald-300">{t.siteName}</div>
+            <div className="text-sm sm:text-base font-extrabold leading-tight text-emerald-800 dark:text-emerald-300">{t.siteName}</div>
             <div className="hidden text-[10px] text-amber-600 dark:text-amber-400 sm:block">{t.tagline}</div>
           </div>
         </button>
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-1 xl:flex">
-          {PAGES.slice(0, 9).map((p) => (
+          {PAGES.slice(0, 6).map((p) => (
             <li key={p}>
               <button
                 onClick={() => setPage(p)}
@@ -39,14 +41,15 @@ export default function Navbar() {
                   page === p ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200" : "text-slate-600 dark:text-slate-300"
                 }`}
               >
-                {(t.nav as any)[p]}
+                {pageLabel(p)}
               </button>
             </li>
           ))}
         </ul>
 
         {/* Right controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <button onClick={()=>{setOpen(false);setPage("search")}} className="rounded-lg border border-emerald-200 px-2 py-2 text-sm" aria-label={lang==="bn"?"খুঁজুন":"Search"}>🔍</button>
           <button
             onClick={() => setPage("admission")}
             className="hidden rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg sm:block"
@@ -95,7 +98,7 @@ export default function Navbar() {
           {/* Mobile menu */}
           <button
             onClick={() => setOpen(!open)}
-            className="rounded-lg border border-emerald-200 bg-white p-2 text-emerald-700 xl:hidden dark:border-emerald-800 dark:bg-slate-800 dark:text-emerald-300"
+            className="rounded-lg border border-emerald-200 bg-white p-2 text-emerald-700  dark:border-emerald-800 dark:bg-slate-800 dark:text-emerald-300"
             aria-label="Menu"
           >
             {open ? "✕" : "☰"}
@@ -105,7 +108,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-emerald-100 bg-white dark:border-emerald-900 dark:bg-slate-950 xl:hidden">
+        <div className="border-t border-emerald-100 bg-white dark:border-emerald-900 dark:bg-slate-950 ">
           <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-1 p-3 sm:grid-cols-3">
             {PAGES.map((p) => (
               <li key={p}>
@@ -115,7 +118,7 @@ export default function Navbar() {
                     page === p ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-slate-800"
                   }`}
                 >
-                  {(t.nav as any)[p]}
+                  {pageLabel(p)}
                 </button>
               </li>
             ))}

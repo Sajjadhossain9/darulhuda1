@@ -5,53 +5,20 @@ import Counter from "../components/Counter";
 import Qibla from "../components/Qibla";
 import PrayerTimes from "../components/PrayerTimes";
 import DailyAyah from "../components/DailyAyah";
+import {ContentGrid, DepartmentDirectory} from "./CmsPages";
+import {supabase} from "../lib/cms";
+import {useCms} from "../lib/CmsContext";
 
 export default function Home() {
   const { t, lang, setPage } = useApp();
   const [contactSent, setContactSent] = useState(false);
-  const [admissionDone, setAdmissionDone] = useState(false);
-
-  // State variables for admission inputs
-  const [studentName, setStudentName] = useState("");
-  const [father, setFather] = useState("");
-  const [mother, setMother] = useState("");
-  const [age, setAge] = useState("");
-  const [gender, setGender] = useState("");
-  const [targetClass, setTargetClass] = useState("");
-  const [address, setAddress] = useState("");
-  const [phone, setPhone] = useState("");
+  const {content}=useCms();
 
   // State variables for contact inputs
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [contactMessage, setContactMessage] = useState("");
-
-  const handleAdmissionSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Target WhatsApp phone number in international format (without +)
-    const targetPhoneNumber = "8801711962740"; 
-
-    // Create the structured message text
-    const formattedMessage = 
-      `*নতুন ভর্তি আবেদন*\n\n` +
-      `*শিক্ষার্থীর নাম:* ${studentName}\n` +
-      `*পিতার নাম:* ${father}\n` +
-      `*মাতার নাম:* ${mother}\n` +
-      `*বয়স:* ${age}\n` +
-      `*লিঙ্গ:* ${gender}\n` +
-      `*শ্রেণী/বিভাগ:* ${targetClass}\n` +
-      `*ঠিকানা:* ${address}\n` +
-      `*ফোন নম্বর:* ${phone}`;
-
-    // Construct the wa.me redirect URL
-    const whatsappUrl = `https://wa.me/${targetPhoneNumber}?text=${encodeURIComponent(formattedMessage)}`;
-
-    // Open WhatsApp in a new window/app
-    window.open(whatsappUrl, "_blank");
-    setAdmissionDone(true);
-  };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -283,18 +250,7 @@ export default function Home() {
       </section>
 
       {/* DEPARTMENTS */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 lg:px-8">
-        <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">{t.sections.departmentsTitle}</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(["d1","d2","d3","d4","d5","d6"] as const).map((k, i) => (
-            <div key={k} className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 p-6 text-white shadow-xl transition-all hover:scale-[1.03] hover:shadow-2xl">
-              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-amber-400/20 blur-xl" />
-              <div className="text-4xl">{["🧒","📖","📕","👧","🌙","📚"][i]}</div>
-              <h3 className="mt-3 text-xl font-bold">{(t.depts as any)[k]}</h3>
-            </div>
-          ))}
-        </div>
-      </section>
+      <DepartmentDirectory compact />
 
       {/* GIRLS SECTION */}
       <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
@@ -319,6 +275,7 @@ export default function Home() {
       </section>
 
       {/* TEACHERS */}
+      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.teachers}</h2><ContentGrid items={content.filter(x=>x.kind==="teacher").slice(0,6)}/></section> : (
       <section className="bg-gradient-to-b from-white to-emerald-50/30 py-16 dark:from-slate-950 dark:to-slate-900">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">👨‍🏫 {t.nav.teachers}</h2>
@@ -338,8 +295,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* NOTICE BOARD */}
+      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.notice}</h2><ContentGrid items={content.filter(x=>x.kind==="notice").slice(0,6)}/></section> : (
       <section className="mx-auto max-w-4xl px-4 py-16 lg:px-8">
         <h2 className="mb-8 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">📢 {t.nav.notice}</h2>
         <div className="space-y-3">
@@ -354,6 +313,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {/* ISLAMIC WIDGETS */}
       <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
@@ -400,6 +360,7 @@ export default function Home() {
       </section>
 
       {/* HAFEEZ GRADUATES */}
+      {supabase ? <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.hafeez}</h2><ContentGrid items={content.filter(x=>x.kind==="hafiz").slice(0,6)}/></section> : (
       <section className="bg-gradient-to-b from-white to-emerald-50/30 py-16 dark:from-slate-950 dark:to-slate-900">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">📖 {t.nav.hafeez}</h2>
@@ -414,25 +375,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
-      {/* STUDENT RESOURCES */}
-      <section className="mx-auto max-w-5xl px-4 py-16 lg:px-8">
-        <h2 className="mb-10 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">🎒 {t.nav.student}</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {[
-            { t: lang==="bn"?"পাঠ্যসূচি":lang==="ar"?"المنهج":"Curriculum", i:"📋" },
-            { t: lang==="bn"?"পরীক্ষার ফলাফল":lang==="ar"?"نتائج الامتحانات":"Exam Results", i:"📊" },
-            { t: lang==="bn"?"অনলাইন রিসোর্স":lang==="ar"?"موارد عبر الإنترنت":"Online Resources", i:"💻" },
-            { t: lang==="bn"?"সহশিক্ষা কার্যক্রম":lang==="ar"?"الأنشطة اللاصفية":"Co-curricular Activities", i:"⚽" },
-          ].map((c, i) => (
-            <div key={i} className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:shadow-lg dark:border-emerald-800 dark:bg-slate-900">
-              <div className="text-4xl">{c.i}</div>
-              <h3 className="mt-2 font-bold">{c.t}</h3>
-              <p className="mt-1 text-sm text-slate-500">Placeholder / Admin Editable</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="mb-4 text-2xl font-bold">{t.nav.student}</h2><div className="flex flex-wrap gap-3">{[["syllabus",lang==="bn"?"পাঠ্যসূচি":"Syllabus"],["fees",lang==="bn"?"ফি তালিকা":"Fees"],["prospectus",lang==="bn"?"প্রসপেক্টাস":"Prospectus"]].map(([p,v])=><button key={p} onClick={()=>setPage(p)} className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white">{v}</button>)}</div></section>
 
       {/* ADMISSION CTA BANNER */}
       <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
@@ -444,41 +389,13 @@ export default function Home() {
         </div>
       </section>
       
-      {/* ADMISSION FORM */}
-      <section className="mx-auto max-w-3xl px-4 py-12 lg:px-8">
-        <h2 className="mb-8 text-center text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">🎓 {t.admission.title}</h2>
-        {admissionDone ? (
-          <div className="rounded-3xl border-2 border-green-300 bg-green-50 p-10 text-center dark:border-green-800 dark:bg-green-950">
-            <div className="text-6xl">✅</div>
-            <h2 className="mt-4 text-2xl font-bold text-green-800 dark:text-green-300">{t.admission.success}</h2>
-          </div>
-        ) : (
-          <form onSubmit={handleAdmissionSubmit} className="grid gap-3 rounded-2xl border border-emerald-200 bg-white p-6 sm:grid-cols-2 dark:border-emerald-800 dark:bg-slate-900">
-            <input required value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder={t.admission.studentName} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 sm:col-span-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <input required value={father} onChange={(e) => setFather(e.target.value)} placeholder={t.admission.father} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <input required value={mother} onChange={(e) => setMother(e.target.value)} placeholder={t.admission.mother} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <input required type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder={t.admission.age} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <select required value={gender} onChange={(e) => setGender(e.target.value)} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 dark:border-emerald-800 dark:bg-slate-800">
-              <option value="">{t.admission.gender}</option>
-              <option>{t.admission.male}</option>
-              <option>{t.admission.female}</option>
-            </select>
-            <select required value={targetClass} onChange={(e) => setTargetClass(e.target.value)} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 sm:col-span-2 dark:border-emerald-800 dark:bg-slate-800">
-              <option value="">{t.admission.class}</option>
-              {(["d1","d2","d3","d4","d5"] as const).map((k) => (
-                <option key={k}>{(t.depts as any)[k]}</option>
-              ))}
-            </select>
-            <textarea required value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.admission.address} rows={3} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 sm:col-span-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.contact.phoneField} className="rounded-lg border border-emerald-200 bg-white px-3 py-2 sm:col-span-2 dark:border-emerald-800 dark:bg-slate-800" />
-            <button
-              type="submit"
-              className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 py-3 font-bold text-white shadow-lg sm:col-span-2 hover:opacity-90 transition-opacity"
-            >
-              {t.admission.submit}
-            </button>
-          </form>
-        )}
+      <section className="mx-auto max-w-6xl px-4 py-7">
+        <h2 className="mb-4 text-2xl font-bold">{lang==="bn"?"ভর্তি প্রসপেক্টাস":"Admission prospectus"}</h2>
+        <ContentGrid items={content.filter(x=>x.kind==="prospectus")}/>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-7">
+        <h2 className="mb-4 text-2xl font-bold">{lang==="bn"?"ভিডিও":"Videos"}</h2>
+        <ContentGrid items={content.filter(x=>x.kind==="video").slice(0,6)}/>
       </section>
 
       {/* GALLERY */}

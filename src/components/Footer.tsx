@@ -1,10 +1,7 @@
-import { useState } from "react";
 import { useApp } from "../context";
 
 export default function Footer() {
   const { t, setPage } = useApp();
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
   return (
     <footer className="relative mt-16 border-t border-emerald-200/40 bg-gradient-to-b from-emerald-50 to-white text-slate-700 dark:border-emerald-900/40 dark:from-slate-950 dark:to-slate-950 dark:text-slate-300">
@@ -37,12 +34,8 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-3 font-bold text-emerald-800 dark:text-emerald-300">{t.footer.newsletter}</h4>
-          <form onSubmit={(e) => { e.preventDefault(); setSubscribed(true); setEmail(""); }} className="space-y-2">
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.footer.yourEmail} className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm dark:border-emerald-800 dark:bg-slate-800" />
-            <button className="w-full rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-800 py-2 text-sm font-bold text-white hover:scale-[1.02]">{t.footer.subscribe}</button>
-            {subscribed && <p className="text-xs text-emerald-600">✓</p>}
-          </form>
+          <h4 className="mb-3 font-bold text-emerald-800 dark:text-emerald-300">Administration</h4>
+          <button onClick={()=>setPage("admin")} className="font-semibold text-emerald-700 underline dark:text-emerald-300">Admin login</button>
         </div>
       </div>
       <div className="border-t border-emerald-100 px-4 py-4 text-center text-xs dark:border-emerald-900">
